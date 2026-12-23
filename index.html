@@ -444,7 +444,7 @@
     }
     .history-pill b { color: var(--gold); font-variant-numeric: tabular-nums; }
 
-    /* ===== Liquid Glass Winner Popup ===== */
+    /* ===== Winner Popup (Reference Royal-Indigo & Gold Style) ===== */
     .winner-overlay {
       position: fixed;
       inset: 0;
@@ -453,11 +453,11 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(5, 8, 28, 0.42);
+      background: rgba(4, 7, 28, 0.76);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity .32s ease, visibility .32s ease;
+      transition: opacity .28s ease, visibility .28s ease;
     }
     .winner-overlay.open {
       opacity: 1;
@@ -469,118 +469,129 @@
       position: relative;
       overflow: hidden;
       width: min(460px, 100%);
-      padding: 32px 26px 26px;
-      border-radius: 30px;
+      padding: 28px 26px 24px;
+      border-radius: 22px;
       text-align: center;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.26) 0%,
-        rgba(56, 78, 170, 0.72) 48%,
-        rgba(64, 42, 138, 0.8) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: linear-gradient(165deg, #1d2784 0%, #111752 60%, #0d1240 100%);
+      border: 2px solid #ffe047;
       box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.58),
-        0 0 0 1px rgba(255, 224, 71, 0.28),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
-        inset 0 -18px 34px rgba(10, 14, 52, 0.35);
-      transform: scale(0.76) translateY(24px) translateZ(0);
+        0 0 0 4px rgba(255, 224, 71, 0.16),
+        0 0 54px rgba(255, 224, 71, 0.28),
+        0 28px 70px rgba(0, 0, 0, 0.65);
+      transform: scale(0.68) translateY(22px) translateZ(0);
       opacity: 0;
       will-change: transform, opacity;
       transition:
-        transform .52s cubic-bezier(.22, 1.24, .36, 1),
-        opacity .28s ease;
+        transform .5s cubic-bezier(.18, 1.32, .36, 1),
+        opacity .26s ease;
     }
     .winner-overlay.open .winner-glass {
       transform: scale(1) translateY(0) translateZ(0);
       opacity: 1;
     }
 
-    /* Specular glass sheen sweeping once on open */
+    /* Clean specular highlight sweeping once across card */
     .winner-glass::before {
       content: "";
       position: absolute;
       top: -50%;
       left: -65%;
-      width: 48%;
+      width: 44%;
       height: 200%;
       background: linear-gradient(
         100deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 248, 196, 0.26) 50%,
         transparent 100%
       );
       transform: rotate(18deg) translateX(0);
       pointer-events: none;
     }
     .winner-overlay.open .winner-glass::before {
-      animation: liquid-sheen 1.1s cubic-bezier(.22, 1, .36, 1) .12s forwards;
+      animation: liquid-sheen 0.95s cubic-bezier(.22, 1, .36, 1) .14s forwards;
     }
 
     @keyframes liquid-sheen {
       from { transform: rotate(18deg) translateX(0); }
-      to   { transform: rotate(18deg) translateX(340%); }
+      to   { transform: rotate(18deg) translateX(350%); }
     }
 
     .winner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 224, 71, 0.2);
-      border: 1px solid rgba(255, 224, 71, 0.52);
-      color: #fef08a;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      display: block;
+      margin: 0 0 14px;
+      color: #ffe047;
+      font-size: clamp(17px, 3vw, 21px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(255, 224, 71, 0.42);
     }
     .winner-modal-stt {
-      font-size: clamp(54px, 10vw, 76px);
+      display: inline-grid;
+      place-items: center;
+      min-width: 112px;
+      height: 68px;
+      padding: 0 22px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #0e1a66;
+      font-size: clamp(36px, 7vw, 46px);
       font-weight: 900;
       line-height: 1;
-      color: #ffe047;
-      text-shadow: 0 6px 26px rgba(255, 224, 71, 0.48);
       font-variant-numeric: tabular-nums;
-      margin: 0 0 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      margin: 0 auto 14px;
+    }
+    .winner-overlay.open .winner-modal-stt {
+      animation: badge-pop .48s cubic-bezier(.2, 1.45, .4, 1) .1s both;
+    }
+    @keyframes badge-pop {
+      from { transform: scale(0.55); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
     }
     .winner-modal-name {
-      margin: 0 0 22px;
-      font-size: clamp(24px, 4.4vw, 32px);
+      margin: 0 0 14px;
+      font-size: clamp(23px, 4.2vw, 30px);
       font-weight: 900;
       color: #ffffff;
       line-height: 1.2;
-      text-shadow: 0 3px 16px rgba(15, 23, 42, 0.55);
       word-break: break-word;
     }
+    .winner-modal-meta {
+      margin: 0 0 20px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(165, 180, 252, 0.22);
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 600;
+    }
     .winner-modal-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      justify-content: center;
     }
     .winner-btn-close,
     .winner-btn-again {
-      flex: 1;
       height: 46px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       transition: transform .15s ease, filter .15s ease;
     }
-    .winner-btn-close {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
     .winner-btn-again {
       border: 0;
       background: linear-gradient(180deg, #ffeb6e 0%, #f5c71a 100%);
       color: #0b1448;
-      box-shadow: 0 8px 22px rgba(245, 199, 26, 0.38);
+      box-shadow: 0 6px 18px rgba(245, 199, 26, 0.38);
+    }
+    .winner-btn-close {
+      border: 1px solid rgba(165, 180, 252, 0.32);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
     }
     .winner-btn-close:hover,
     .winner-btn-again:hover { transform: translateY(-1px); filter: brightness(1.06); }
@@ -802,15 +813,16 @@
     </section>
   </main>
 
-  <!-- Liquid Glass Winner Modal -->
-  <div id="winnerOverlay" class="winner-overlay" role="dialog" aria-modal="true" aria-label="Người may mắn">
+  <!-- Winner Modal (Royal-Indigo & Gold) -->
+  <div id="winnerOverlay" class="winner-overlay" role="dialog" aria-modal="true" aria-label="Chúc mừng người thắng">
     <div class="winner-glass">
-      <div class="winner-pill">✦ Chúc mừng ✦</div>
+      <div class="winner-pill">Chúc mừng người thắng!</div>
       <div id="winnerModalStt" class="winner-modal-stt">--</div>
       <h2 id="winnerModalName" class="winner-modal-name"></h2>
+      <div id="winnerModalMeta" class="winner-modal-meta">Lớp 10C09</div>
       <div class="winner-modal-actions">
-        <button id="winnerCloseBtn" class="winner-btn-close" type="button">Đóng</button>
         <button id="winnerAgainBtn" class="winner-btn-again" type="button">Quay tiếp</button>
+        <button id="winnerCloseBtn" class="winner-btn-close" type="button">Đóng</button>
       </div>
     </div>
   </div>
@@ -922,6 +934,7 @@
     const winnerOverlay = document.getElementById("winnerOverlay");
     const winnerModalStt = document.getElementById("winnerModalStt");
     const winnerModalName = document.getElementById("winnerModalName");
+    const winnerModalMeta = document.getElementById("winnerModalMeta");
     const winnerCloseBtn = document.getElementById("winnerCloseBtn");
     const winnerAgainBtn = document.getElementById("winnerAgainBtn");
 
@@ -935,6 +948,9 @@
     const secretListEl = document.getElementById("secretList");
 
     /* ===== Audio (subtle tick & win chime) ===== */
+    /* ===== Studio Web Audio SFX (Realistic Flapper Tick + Start Whoosh + Game-Show Fanfare) ===== */
+    let noiseBuffer = null;
+
     function ensureAudio() {
       if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -942,39 +958,123 @@
       if (audioCtx && audioCtx.state === "suspended") {
         audioCtx.resume().catch(() => {});
       }
+      if (audioCtx && !noiseBuffer) {
+        const len = Math.floor(audioCtx.sampleRate * 0.25);
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
     }
 
-    function playTick() {
+    function playStartWhoosh() {
+      if (!soundOn || !audioCtx || !noiseBuffer) return;
+      const t = audioCtx.currentTime;
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(320, t);
+      filter.frequency.exponentialRampToValueAtTime(1600, t + 0.22);
+      filter.Q.value = 1.6;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.08, t + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(t);
+      src.stop(t + 0.25);
+    }
+
+    function playTick(progress = 0.5) {
       if (!soundOn || !audioCtx) return;
       const t = audioCtx.currentTime;
+      const vol = 0.085 + progress * 0.045;
+
+      // 1) Crisp plastic/wooden peg knock
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(920, t);
-      osc.frequency.exponentialRampToValueAtTime(420, t + 0.032);
-      gain.gain.setValueAtTime(0.055, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
+      const baseFreq = 980 - progress * 240;
+      osc.frequency.setValueAtTime(baseFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(140, t + 0.028);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(t);
-      osc.stop(t + 0.04);
+      osc.stop(t + 0.034);
+
+      // 2) Short filtered noise snap (authentic wheel flapper click)
+      if (noiseBuffer) {
+        const snap = audioCtx.createBufferSource();
+        snap.buffer = noiseBuffer;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 2400 - progress * 500;
+        bp.Q.value = 3.2;
+        const ng = audioCtx.createGain();
+        ng.gain.setValueAtTime(vol * 0.55, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.014);
+        snap.connect(bp);
+        bp.connect(ng);
+        ng.connect(audioCtx.destination);
+        snap.start(t);
+        snap.stop(t + 0.016);
+      }
     }
 
     function playWin() {
       if (!soundOn || !audioCtx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, i) => {
-        const t = audioCtx.currentTime + i * 0.085;
+      const now = audioCtx.currentTime;
+
+      // Warm master lowpass so brassy sawtooth feels rich, never harsh
+      const master = audioCtx.createBiquadFilter();
+      master.type = "lowpass";
+      master.frequency.value = 3400;
+      master.connect(audioCtx.destination);
+
+      // Game-show brassy fanfare arpeggio: C5 -> E5 -> G5 -> C6 (held)
+      const seq = [
+        { f: 523.25, t: 0.00, d: 0.14, v: 0.085 },
+        { f: 659.25, t: 0.11, d: 0.14, v: 0.085 },
+        { f: 783.99, t: 0.22, d: 0.14, v: 0.095 },
+        { f: 1046.5, t: 0.34, d: 0.85, v: 0.11 },
+        // Supporting warm major chord underneath final note
+        { f: 523.25, t: 0.34, d: 0.85, v: 0.055 },
+        { f: 659.25, t: 0.34, d: 0.85, v: 0.055 },
+        { f: 783.99, t: 0.34, d: 0.85, v: 0.055 }
+      ];
+
+      seq.forEach(n => {
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        g.gain.setValueAtTime(0.001, now + n.t);
+        g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.04);
+      });
+
+      // Sparkle glockenspiel chimes fluttering on top
+      const chimes = [1318.5, 1567.98, 2093.0, 2637.0];
+      chimes.forEach((f, i) => {
+        const st = now + 0.42 + i * 0.075;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.09, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.45);
+        osc.frequency.setValueAtTime(f, st);
+        g.gain.setValueAtTime(0.055, st);
+        g.gain.exponentialRampToValueAtTime(0.001, st + 0.48);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(st);
+        osc.stop(st + 0.5);
       });
     }
 
@@ -1304,6 +1404,7 @@
       resetBtn.disabled = true;
       displayBox.classList.remove("winner-pop");
       statusText.textContent = "Đang quay…";
+      playStartWhoosh();
 
       const n = pool.length;
       const step = (Math.PI * 2) / n;
@@ -1342,7 +1443,7 @@
           displayName.textContent = active.name;
           pointerEl.classList.add("tick");
           setTimeout(() => pointerEl.classList.remove("tick"), 50);
-          playTick();
+          playTick(progress);
         }
 
         if (progress < 1) {
@@ -1438,6 +1539,9 @@
     function openWinnerModal(winner) {
       winnerModalStt.textContent = winner.stt || "★";
       winnerModalName.textContent = winner.name;
+      if (winnerModalMeta) {
+        winnerModalMeta.textContent = `Lớp 10C09 · Lượt quay #${history.length} · Còn lại ${pool.length} học sinh`;
+      }
       winnerAgainBtn.disabled = pool.length === 0;
       winnerOverlay.classList.add("open");
     }
