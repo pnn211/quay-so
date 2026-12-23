@@ -51,20 +51,13 @@
 
     .nebula-band {
       position: absolute;
-      inset: -15%;
+      inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 58% 22% at 50% 48%, rgba(129, 140, 248, 0.22), transparent 68%),
+        radial-gradient(ellipse 60% 24% at 48% 46%, rgba(129, 140, 248, 0.24), transparent 68%),
         radial-gradient(ellipse 46% 14% at 46% 52%, rgba(244, 114, 182, 0.14), transparent 66%),
-        radial-gradient(ellipse 38% 12% at 58% 45%, rgba(125, 211, 252, 0.16), transparent 66%);
-      transform: rotate(-18deg) translateZ(0);
-      will-change: transform;
-      animation: nebula-drift 28s ease-in-out infinite alternate;
-    }
-
-    @keyframes nebula-drift {
-      from { transform: rotate(-18deg) translate3d(-1.5%, -0.8%, 0); }
-      to   { transform: rotate(-16deg) translate3d(1.5%, 0.8%, 0); }
+        radial-gradient(ellipse 38% 12% at 60% 44%, rgba(125, 211, 252, 0.16), transparent 66%);
+      transform: rotate(-16deg) scale(1.25);
     }
 
     #starCanvas, #confettiCanvas {
@@ -103,14 +96,12 @@
       padding: 5px 15px;
       border-radius: 999px;
       border: 1px solid rgba(165, 180, 252, 0.32);
-      background: rgba(30, 41, 110, 0.52);
+      background: rgba(30, 41, 110, 0.72);
       color: #e0e7ff;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       margin-bottom: 10px;
     }
 
@@ -137,12 +128,10 @@
       place-items: center;
       border-radius: 50%;
       border: 1px solid rgba(165, 180, 252, 0.28);
-      background: rgba(16, 21, 72, 0.6);
+      background: rgba(16, 21, 72, 0.78);
       color: #e0e7ff;
       font-size: 17px;
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       transition: background .2s, transform .15s;
     }
     .sound-toggle:hover { background: rgba(37, 51, 145, 0.78); transform: scale(1.05); }
@@ -238,18 +227,17 @@
 
     /* ===== Right Panel ===== */
     .panel {
-      background: var(--indigo-card);
-      border: 1px solid var(--indigo-border);
+      background: linear-gradient(155deg, rgba(24, 31, 98, 0.86) 0%, rgba(12, 16, 58, 0.9) 100%);
+      border: 1px solid rgba(165, 180, 252, 0.3);
       border-radius: 24px;
       padding: clamp(20px, 3vw, 28px);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       box-shadow:
         0 20px 50px rgba(3, 6, 30, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      contain: layout paint;
     }
 
     .panel-label {
@@ -486,24 +474,22 @@
       text-align: center;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(147, 197, 253, 0.14) 45%,
-        rgba(196, 181, 253, 0.18) 100%
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(56, 78, 170, 0.72) 48%,
+        rgba(64, 42, 138, 0.8) 100%
       );
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.48);
       box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(255, 224, 71, 0.22),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-        inset 0 -18px 34px rgba(15, 23, 66, 0.25);
-      transform: scale(0.72) translateY(28px) translateZ(0);
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(255, 224, 71, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -18px 34px rgba(10, 14, 52, 0.35);
+      transform: scale(0.76) translateY(24px) translateZ(0);
       opacity: 0;
       will-change: transform, opacity;
       transition:
-        transform .58s cubic-bezier(.22, 1.28, .36, 1),
-        opacity .32s ease;
+        transform .52s cubic-bezier(.22, 1.24, .36, 1),
+        opacity .28s ease;
     }
     .winner-overlay.open .winner-glass {
       transform: scale(1) translateY(0) translateZ(0);
@@ -604,9 +590,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1047,7 +1031,13 @@
       });
     }
 
+    let lastStarFrame = 0;
     function drawStars(ts) {
+      requestAnimationFrame(drawStars);
+      // Throttle starfield to ~30fps so desktop GPU stays silky smooth for wheel spin
+      if (isSpinning || ts - lastStarFrame < 33) return;
+      lastStarFrame = ts;
+
       const w = window.innerWidth;
       const h = window.innerHeight;
       sCtx.clearRect(0, 0, w, h);
@@ -1057,53 +1047,49 @@
         const twinkle = 0.55 + 0.45 * Math.sin(ts * st.speed + st.phase);
         sCtx.globalAlpha = st.a * twinkle;
         sCtx.fillStyle = st.hue;
-        sCtx.beginPath();
-        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        sCtx.fill();
+        sCtx.fillRect(st.x, st.y, st.r * 1.6, st.r * 1.6);
       }
 
-      // Higher meteor density (up to 7 concurrent shooting stars)
-      if (Math.random() < 0.045 && shooters.length < 7) {
+      // Higher meteor density (up to 7 concurrent shooting stars, zero gradient allocations)
+      if (Math.random() < 0.08 && shooters.length < 7) {
         spawnShooter(false);
       }
 
+      sCtx.lineCap = "round";
       for (let i = shooters.length - 1; i >= 0; i--) {
         const sh = shooters[i];
-        sh.x += sh.vx;
-        sh.y += sh.vy;
-        sh.life -= 0.011;
+        sh.x += sh.vx * 1.6;
+        sh.y += sh.vy * 1.6;
+        sh.life -= 0.02;
         if (sh.life <= 0 || sh.x > w + 180 || sh.y > h + 180) {
           shooters.splice(i, 1);
           continue;
         }
         const mag = Math.hypot(sh.vx, sh.vy) || 1;
-        const tx = sh.x - (sh.vx / mag) * sh.len;
-        const ty = sh.y - (sh.vy / mag) * sh.len;
+        const dx = (sh.vx / mag) * sh.len;
+        const dy = (sh.vy / mag) * sh.len;
         const alpha = Math.min(1, sh.life);
 
-        const grad = sCtx.createLinearGradient(sh.x, sh.y, tx, ty);
-        grad.addColorStop(0, sh.color);
-        grad.addColorStop(0.28, "rgba(186,230,253,0.45)");
-        grad.addColorStop(1, "rgba(255,255,255,0)");
-        sCtx.globalAlpha = alpha * 0.92;
-        sCtx.strokeStyle = grad;
-        sCtx.lineWidth = sh.width;
-        sCtx.lineCap = "round";
+        // Outer soft tail
+        sCtx.globalAlpha = alpha * 0.28;
+        sCtx.strokeStyle = sh.color;
+        sCtx.lineWidth = sh.width * 2.1;
         sCtx.beginPath();
         sCtx.moveTo(sh.x, sh.y);
-        sCtx.lineTo(tx, ty);
+        sCtx.lineTo(sh.x - dx, sh.y - dy);
         sCtx.stroke();
 
-        // Bright meteor head
-        sCtx.globalAlpha = alpha;
-        sCtx.fillStyle = "#ffffff";
+        // Crisp bright inner core
+        sCtx.globalAlpha = alpha * 0.92;
+        sCtx.strokeStyle = "#ffffff";
+        sCtx.lineWidth = sh.width * 0.9;
         sCtx.beginPath();
-        sCtx.arc(sh.x, sh.y, sh.width * 1.15, 0, Math.PI * 2);
-        sCtx.fill();
+        sCtx.moveTo(sh.x, sh.y);
+        sCtx.lineTo(sh.x - dx * 0.48, sh.y - dy * 0.48);
+        sCtx.stroke();
       }
 
       sCtx.globalAlpha = 1;
-      requestAnimationFrame(drawStars);
     }
 
     /* ===== Confetti ===== */
